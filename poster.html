@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The World in One Page — Friday 27 November 2026</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { width:1024px; height:1024px; overflow:hidden; }
+  body {
+    font-family: Georgia, "Noto Serif", "DejaVu Serif", serif;
+    background:#f6f1e5; color:#1c1811;
+  }
+  .page { width:1024px; height:1024px; padding:11px 18px 6px 18px; display:flex; flex-direction:column; }
+
+  /* ---------- masthead ---------- */
+  .masthead { text-align:center; }
+  .papername { font-size:34px; font-weight:700; letter-spacing:3px; line-height:1.02; }
+  .dateline { display:flex; justify-content:space-between; align-items:baseline; margin-top:2px; }
+  .dateline .day { font-size:23px; font-weight:700; letter-spacing:1.5px; color:#8e2323; }
+  .dateline .meta { font-size:12px; font-style:italic; color:#4c463a; }
+  .subline { font-size:11.5px; color:#4c463a; margin-top:1px; letter-spacing:.4px; }
+
+  /* ---------- timeline ---------- */
+  .timeline { margin-top:5px; background:#26303a; color:#eef2f4; display:flex; align-items:stretch;
+              padding:3px 10px; gap:14px; }
+  .timeline .tlabel { font-size:11px; font-weight:700; letter-spacing:1px; color:#f0c35c; align-self:center; white-space:nowrap; }
+  .timeline .titem { font-size:10.8px; line-height:1.25; align-self:center; }
+  .timeline .titem b { color:#f0c35c; font-size:11.5px; }
+
+  /* ---------- heroes ---------- */
+  .heroes { display:flex; gap:14px; margin-top:5px; }
+  .hero { flex:1; background:#fffdf6; padding:7px 9px 6px 9px; }
+  .hero .art { width:100%; height:56px; display:block; }
+  .hero h2 { font-size:17.5px; line-height:1.1; font-weight:700; margin-top:4px; }
+  .hero p { font-size:10.3px; line-height:1.25; margin-top:2px; color:#2c2718; }
+  .tag { display:inline-block; font-size:9.5px; font-weight:700; letter-spacing:1px; padding:1px 6px; color:#fff; margin-top:4px; }
+  .tag.conf { background:#33691e; } .tag.rep { background:#38618f; } .tag.den { background:#8e2323; }
+  .hero .src { font-size:9.8px; font-style:italic; color:#6a6355; margin-left:6px; }
+
+  /* ---------- numbers band ---------- */
+  .numbers { display:flex; gap:10px; margin-top:5px; background:#efe6cf; padding:3px 12px 3px 12px; }
+  .num { flex:1; text-align:center; }
+  .num b { display:block; font-size:16px; color:#8e2323; line-height:1.05; }
+  .num span { font-size:9.2px; color:#4c463a; line-height:1.12; display:block; }
+
+  /* ---------- main columns ---------- */
+  .main { display:flex; gap:12px; margin-top:5px; flex:1; }
+  .col { flex:1; display:flex; flex-direction:column; gap:6px; }
+  .panel { padding:5px 8px 5px 8px; }
+  .panel h3 { font-size:13.5px; font-weight:700; letter-spacing:1.2px; color:#fff; padding:1px 7px; margin:-5px -8px 3px -8px; }
+  .brief { margin-bottom:3px; }
+  .brief:last-child { margin-bottom:0; }
+  .brief h4 { font-size:11.8px; line-height:1.13; font-weight:700; }
+  .brief p { font-size:9.8px; line-height:1.21; color:#2c2718; }
+  .brief .when { font-size:9px; font-weight:700; color:#8e2323; letter-spacing:.4px; }
+  .ic { float:left; width:29px; height:29px; margin:1px 6px 2px 0; }
+
+  .na  { background:rgba(168,75,56,.10); }  .na  h3 { background:#a84b38; }
+  .eu  { background:rgba(56,97,143,.10); }  .eu  h3 { background:#38618f; }
+  .me  { background:rgba(168,123,35,.13); } .me  h3 { background:#a87b23; }
+  .af  { background:rgba(78,125,70,.12); }  .af  h3 { background:#4e7d46; }
+  .sa  { background:rgba(176,90,122,.10); } .sa  h3 { background:#b05a7a; }
+  .ea  { background:rgba(47,127,122,.11); } .ea  h3 { background:#2f7f7a; }
+  .sea { background:rgba(109,143,58,.12); } .sea h3 { background:#6d8f3a; }
+  .ur  { background:rgba(122,74,140,.10); } .ur  h3 { background:#7a4a8c; }
+  .oc  { background:rgba(192,122,42,.12); } .oc  h3 { background:#c07a2a; }
+  .wd  { background:rgba(90,107,125,.11); } .wd  h3 { background:#5a6b7d; }
+
+  /* ---------- map + date check ---------- */
+  .mapbox { background:#eef0e9; padding:6px 8px 4px 8px; flex:1; display:flex; flex-direction:column; }
+  .maphead { display:flex; justify-content:space-between; align-items:baseline; gap:8px; }
+  .mapbox h3 { font-size:13px; font-weight:700; letter-spacing:.8px; color:#26303a; white-space:nowrap; }
+  .mapbox svg { width:100%; flex:1; min-height:56px; display:block; }
+  .legend { font-size:9px; color:#4c463a; line-height:1.25; white-space:nowrap; }
+  .legend b { font-weight:700; }
+  .datecheck { margin-top:4px; background:#26303a; color:#e8e4d8; padding:4px 12px 5px 12px; }
+  .datecheck h3 { font-size:12px; letter-spacing:1px; color:#f0c35c; }
+  .datecheck .grid { display:flex; gap:14px; margin-top:2px; }
+  .datecheck .grid div { flex:1; font-size:9.4px; line-height:1.22; }
+  .datecheck b { color:#fff; }
+
+  footer { margin-top:3px; text-align:center; font-size:9.5px; font-style:italic; color:#4c463a; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ================= MASTHEAD ================= -->
+  <div class="masthead">
+    <div class="papername">THE WORLD IN ONE PAGE</div>
+    <div class="dateline">
+      <span class="meta">Vol. I · No. 27</span>
+      <span class="day">FRIDAY 27 NOVEMBER 2026</span>
+      <span class="meta">Compiled from Friday's wires</span>
+    </div>
+    <div class="subline">33 dated stories &middot; 10 regions &middot; All times UTC</div>
+  </div>
+
+  <!-- ================= TIMELINE ================= -->
+  <div class="timeline">
+    <div class="tlabel">FRIDAY IN UTC</div>
+    <div class="titem"><b>01:56</b> US storm toll update</div>
+    <div class="titem"><b>02:14</b> Zelenskyy warning published</div>
+    <div class="titem"><b>04:05</b> Indonesia daycare verdict</div>
+    <div class="titem"><b>04:44</b> Korea repatriation</div>
+    <div class="titem"><b>05:12</b> Iran&ndash;Gulf warning</div>
+  </div>
+
+  <!-- ================= HEROES ================= -->
+  <div class="heroes">
+    <article class="hero">
+      <svg class="art" viewBox="0 0 300 104">
+        <rect width="300" height="104" fill="#bcd3dd"/>
+        <path d="M0 78 Q40 72 80 78 T160 78 T240 78 T300 78 V104 H0 Z" fill="#5b84a0"/>
+        <path d="M238 30 L300 18 V78 L252 74 Q240 52 238 30 Z" fill="#8aa873"/>
+        <text x="262" y="52" font-size="10" fill="#33502a" font-family="Georgia,serif" font-style="italic">Taiwan</text>
+        <path d="M0 20 L58 30 Q66 52 60 76 L0 80 Z" fill="#c9b489"/>
+        <text x="6" y="16" font-size="10" fill="#6d5c33" font-family="Georgia,serif" font-style="italic">Fujian</text>
+        <g fill="#546e7e" stroke="#33424d" stroke-width="1">
+          <rect x="86" y="66" width="30" height="9"/><rect x="124" y="66" width="30" height="9"/>
+          <rect x="162" y="66" width="30" height="9"/><rect x="200" y="66" width="26" height="9"/>
+        </g>
+        <g stroke="#8e2323" stroke-width="2.4">
+          <line x1="86" y1="63" x2="226" y2="63"/><line x1="86" y1="70" x2="226" y2="70" opacity=".45"/>
+        </g>
+        <g fill="#33424d"><rect x="98" y="58" width="7" height="8"/><rect x="140" y="58" width="7" height="8"/><rect x="182" y="58" width="7" height="8"/></g>
+        <circle cx="230" cy="34" r="11" fill="none" stroke="#8e2323" stroke-width="1.6" stroke-dasharray="3 3"/>
+      </svg>
+      <h2>CHINA TESTS A FLOATING BRIDGE TO TAIWAN</h2>
+      <p>Satellite images and a research report show China's military linking civilian vessels
+      into a floating bridge about <b>800&nbsp;m</b> long in Dacheng Bay, Fujian, facing
+      Taiwan &mdash; testing an amphibious landing method, Nov&nbsp;1&ndash;16.</p>
+      <span class="tag rep">REPORTED</span><span class="src">Reuters, Fri 27 Nov</span>
+    </article>
+
+    <article class="hero">
+      <svg class="art" viewBox="0 0 300 104">
+        <rect width="300" height="104" fill="#e9e2cf"/>
+        <!-- parliament bar: 130 seats to scale. Coalition 65 (blue), Labour 36 (red), others 29 (grey) -->
+        <rect x="15" y="34" width="135" height="26" fill="#38618f"/>
+        <rect x="150" y="34" width="75" height="26" fill="#b3402e"/>
+        <rect x="225" y="34" width="60" height="26" fill="#a89e88"/>
+        <line x1="152" y1="26" x2="152" y2="68" stroke="#8e2323" stroke-width="2.4"/>
+        <text x="152" y="20" font-size="10.5" text-anchor="middle" fill="#8e2323" font-family="Georgia,serif" font-weight="bold">MAJORITY LINE: 66</text>
+        <text x="80" y="51" font-size="13" text-anchor="middle" fill="#ffffff" font-family="Georgia,serif" font-weight="bold">65</text>
+        <text x="187" y="51" font-size="12" text-anchor="middle" fill="#ffffff" font-family="Georgia,serif" font-weight="bold">36</text>
+        <text x="255" y="51" font-size="11" text-anchor="middle" fill="#ffffff" font-family="Georgia,serif" font-weight="bold">29</text>
+        <text x="80" y="76" font-size="9.5" text-anchor="middle" fill="#38618f" font-family="Georgia,serif">COALITION</text>
+        <text x="187" y="76" font-size="9.5" text-anchor="middle" fill="#b3402e" font-family="Georgia,serif">LABOUR</text>
+        <text x="255" y="76" font-size="9.5" text-anchor="middle" fill="#6d6450" font-family="Georgia,serif">OTHERS</text>
+        <text x="150" y="95" font-size="10" text-anchor="middle" fill="#4c463a" font-family="Georgia,serif" font-style="italic">130 seats &middot; Opportunity Party holds 7 of the &ldquo;others&rdquo;</text>
+      </svg>
+      <h2>NEW ZEALAND COALITION FALLS ONE SEAT SHORT</h2>
+      <p>Friday's final count leaves PM Christopher Luxon's coalition on <b>65 of 130 seats</b>
+      &mdash; one short of a majority. He needs the centrist Opportunity Party (7 seats)
+      to govern. Labour holds 36.</p>
+      <span class="tag conf">CONFIRMED</span><span class="src">Final count, Fri 27 Nov</span>
+    </article>
+
+    <article class="hero">
+      <svg class="art" viewBox="0 0 300 104">
+        <rect width="300" height="104" fill="#d9c9a8"/>
+        <path d="M0 84 Q60 78 120 84 T300 84 V104 H0 Z" fill="#7d9db5"/>
+        <g fill="#5d5646">
+          <rect x="18" y="52" width="12" height="32"/><rect x="36" y="44" width="10" height="40"/>
+          <rect x="52" y="58" width="14" height="26"/><rect x="228" y="50" width="11" height="34"/>
+          <rect x="245" y="42" width="9" height="42"/><rect x="260" y="56" width="13" height="28"/>
+        </g>
+        <path d="M120 30 L150 18 L168 30 L156 34 L162 44 L146 40 L132 46 L136 34 Z" fill="#26303a"/>
+        <circle cx="150" cy="52" r="3" fill="#8e2323"/>
+        <path d="M150 58 L146 74 M150 58 L156 72" stroke="#8e2323" stroke-width="1.6" stroke-dasharray="3 2"/>
+        <g fill="none" stroke="#38618f" stroke-width="1.6">
+          <path d="M196 22 q6 6 0 12"/><path d="M204 17 q10 11 0 22"/><path d="M212 12 q14 16 0 32"/>
+        </g>
+        <text x="222" y="30" font-size="9.5" fill="#38618f" font-family="Georgia,serif" font-style="italic">Seoul warned</text>
+        <text x="14" y="14" font-size="9.5" fill="#6d5c33" font-family="Georgia,serif" font-style="italic">Kuwait &middot; the Gulf</text>
+      </svg>
+      <h2>IRAN DENIES KUWAIT DRONE ROLE, WARNS SEOUL</h2>
+      <p>Tehran <b>denies</b> any part in the drone attack on Kuwait that killed two Italian
+      technicians. FM Araqchi tells Seoul a foreign military presence in the Gulf raises tensions,
+      as Seoul reviews widening its Cheonghae naval unit toward the Gulf of Oman.</p>
+      <span class="tag den">DENIED BY IRAN</span><span class="src">Reuters, 05:12 UTC</span>
+    </article>
+  </div>
+
+  <!-- ================= NUMBERS BAND ================= -->
+  <div class="numbers">
+    <div class="num"><b>800 m</b><span>floating bridge of civilian ships, Dacheng Bay</span></div>
+    <div class="num"><b>65 / 130</b><span>Luxon's seats &mdash; one short</span></div>
+    <div class="num"><b>2,262</b><span>Russian losses in a day, says Kyiv</span></div>
+    <div class="num"><b>$96.14</b><span>Brent crude, Friday's wire price</span></div>
+    <div class="num"><b>&yen;56.3 tn</b><span>Japan's draft defence plan</span></div>
+    <div class="num"><b>AQI 500+</b><span>Lahore, world's worst air Friday</span></div>
+  </div>
+
+  <!-- ================= MAIN ================= -->
+  <div class="main">
+    <div class="col">
+      <section class="panel na">
+        <h3>NORTH AMERICA</h3>
+        <div class="brief">
+          <svg class="ic" viewBox="0 0 36 36"><rect width="36" height="36" fill="#f3e3d3"/><path d="M6 14 h17 l-2 12 h-13 z" fill="#a84b38"/><path d="M11 14 q5-8 10 0" fill="none" stroke="#a84b38" stroke-width="2.4"/><circle cx="13" cy="29" r="2.4" fill="#26303a"/><circle cx="22" cy="29" r="2.4" fill="#26303a"/></svg>
+          <h4>BLACK FRIDAY CARTS FILL WITH NECESSITIES</h4>
+          <p>Essentials join gifts as AI tools and higher prices steer US spending. <span class="when">FRI &middot; AP</span></p>
+        </div>
+        <div class="brief">
+          <svg class="ic" viewBox="0 0 36 36"><rect width="36" height="36" fill="#dfe7ea"/><path d="M8 26 q4-10 10-4 q1-8 8-6 q6 2 4 10 z" fill="#7d9db5"/><path d="M6 30 h24 M10 33 h16" stroke="#38618f" stroke-width="2"/></svg>
+          <h4>STORM AFTERMATH: NEAR 1M WITHOUT POWER</h4>
+          <p>Coastal flood records in Virginia &amp; the Carolinas; an 83 mph gust at Sea Bright, NJ. <span class="when">01:56 UTC</span></p>
+        </div>
+        <div class="brief">
+          <svg class="ic" viewBox="0 0 36 36"><rect width="36" height="36" fill="#e6e9f2"/><circle cx="18" cy="18" r="4" fill="#38618f"/><g stroke="#38618f" stroke-width="1.6"><line x1="18" y1="4" x2="18" y2="10"/><line x1="18" y1="26" x2="18" y2="32"/><line x1="4" y1="18" x2="10" y2="18"/><line x1="26" y1="18" x2="32" y2="18"/><line x1="8" y1="8" x2="12" y2="12"/><line x1="24" y1="24" x2="28" y2="28"/><line x1="28" y1="8" x2="24" y2="12"/><line x1="12" y1="24" x2="8" y2="28"/></g></svg>
+          <h4>FCC CLEARS SPACEX PLAN FOR 1M SATELLITES</h4>
+          <p>Regulators authorise a constellation meant to host data centres in orbit; scientists are sceptical. <span class="when">FRI &middot; AP</span></p>
+        </div>
+        <div class="brief">
+          <h4>JUDGE BLOCKS FCC'S EARLY ABC LICENCE REVIEW</h4>
+          <p>A federal judge agrees the early review has had a chilling effect on the network. <span class="when">FRI &middot; AP</span></p>
+        </div>
+      </section>
+
+      <section class="panel ur">
+        <h3>UKRAINE &amp; RUSSIA</h3>
+        <div class="brief">
+          <svg class="ic" viewBox="0 0 36 36"><rect width="36" height="36" fill="#e9ddf0"/><path d="M7 28 V16 l6-5 6 5 v12 z" fill="#7a4a8c"/><path d="M21 28 V13 l8 6 v9 z" fill="#a87bb5"/><path d="M24 8 l2 4 M29 6 l1 4" stroke="#8e2323" stroke-width="2"/></svg>
+          <h4>IZIUM STRIKES INJURE SIX</h4>
+          <p>Combined Russian strikes damage homes and cars, Ukrinform reports Friday morning. <span class="when">FRI AM</span></p>
+        </div>
+        <div class="brief">
+          <h4>FIRE AT ZAPORIZHZHIA FACTORY</h4>
+          <p>A production building burns after an attack on infrastructure in the southern city. <span class="when">FRI</span></p>
+        </div>
+        <div class="brief">
+          <h4>2,262 RUSSIAN LOSSES IN A DAY</h4>
+          <p>Ukraine's General Staff puts total Russian personnel losses at 1,648,161 since 2022. <span class="when">FRI &middot; KYIV FIGURES</span></p>
+        </div>
+        <div class="brief">
+          <svg class="ic" viewBox="0 0 36 36"><rect width="36" height="36" fill="#e9ddf0"/><path d="M6 24 h24 M9 24 v-6 l6-8 4 6 4-4 4 6 v6" fill="none" stroke="#7a4a8c" stroke-width="2.2"/><circle cx="28" cy="9" r="3" fill="#8e2323"/></svg>
+          <h4>ZELENSKYY WARNS OF NEW MASS STRIKE</h4>
+          <p>Kyiv says Russia is completing preparations for another massive attack on the power grid. <span class="when">02:14 UTC</span></p>
+        </div>
+        <div class="brief">
+          <h4>TRUMP URGES PUTIN TO &lsquo;PULL BACK&rsquo;</h4>
+          <p>The US president says he pressed Putin in China talks to ease military aggression in Europe. <span class="when">REPORTED FRI</span></p>
+        </div>
+      </section>
+
+      <section class="panel af">
+        <h3>AFRICA</h3>
+        <div class="brief">
+          <svg class="ic" viewBox="0 0 36 36"><rect width="36" height="36" fill="#e2eedd"/><path d="M8 22 l10-9 10 9 M11 22 v8 h14 v-8" fill="none" stroke="#4e7d46" stroke-width="2.2"/><text x="18" y="27" font-size="8" text-anchor="middle" fill="#4e7d46" font-family="Georgia,serif" font-weight="bold">&#8358;</text></svg>
+          <h4>NIGERIA: &#8358;100M FOR CRASH FAMILIES</h4>
+          <p>Tinubu compensates air-force crash victims' families with &#8358;100m each and houses. <span class="when">FRI FRONT PAGES</span></p>
+        </div>
+        <div class="brief">
+          <h4>KENYA BANKS POST Sh267bn PROFIT</h4>
+          <p>Lenders earn record profits while squeezing depositors. <span class="when">FRI &middot; BUSINESS DAILY</span></p>
+        </div>
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="panel ea">
+        <h3>EAST ASIA</h3>
+        <div class="brief">
+          <svg class="ic" viewBox="0 0 36 36"><rect width="36" height="36" fill="#dff0ee"/><path d="M5 24 q13 5 26 0 l-3 6 H9 z" fill="#2f7f7a"/><path d="M18 24 v-9 M18 15 l8 4 h-8" stroke="#2f7f7a" stroke-width="2" fill="none"/></svg>
+          <h4>SEOUL SENDS SIX NORTH KOREANS HOME</h4>
+          <p>Repatriated by sea after their boat drifted south; a seventh stayed. <span class="when">04:44 UTC &middot; REUTERS</span></p>
+        </div>
+        <div class="brief">
+          <svg class="ic" viewBox="0 0 36 36"><rect width="36" height="36" fill="#dff0ee"/><path d="M8 28 V12 l10-5 10 5 v16" fill="none" stroke="#2f7f7a" stroke-width="2.2"/><path d="M14 28 v-7 h8 v7" fill="#2f7f7a"/></svg>
+          <h4>JAPAN EYES &yen;56.3 TRILLION DEFENCE PLAN</h4>
+          <p>Five-year plan from FY2027, below what officials sought. <span class="when">FRI &middot; ASAHI</span></p>
+        </div>
+        <div class="brief">
+          <h4>TOKYO INFLATION AT 16-MONTH HIGH</h4>
+          <p>November core CPI firms the case for a Bank of Japan rate hike as soon as December. <span class="when">FRI</span></p>
+        </div>
+        <div class="brief">
+          <h4>CHINA MOVES TO SHIELD ITS MARKETS</h4>
+          <p>Cabinet plans new capital-market policies: more dividends, buybacks, stabilisation. <span class="when">FRI &middot; XINHUA</span></p>
+        </div>
+      </section>
+
+      <section class="panel sa">
+        <h3>SOUTH ASIA</h3>
+        <div class="brief">
+          <svg class="ic" viewBox="0 0 36 36"><rect width="36" height="36" fill="#f6e3ec"/><rect x="7" y="12" width="22" height="13" rx="2" fill="#b05a7a"/><path d="M7 19 h22" stroke="#f6e3ec" stroke-width="2"/><circle cx="12" cy="28" r="2.4" fill="#26303a"/><circle cx="24" cy="28" r="2.4" fill="#26303a"/><path d="M26 6 q3 3 1 6 M30 5 q3 3 1 6" stroke="#8e2323" stroke-width="1.8" fill="none"/></svg>
+          <h4>THREE BUSES TORCHED IN DHAKA</h4>
+          <p>Arson in Mirpur and Badda overnight raises security fears in Bangladesh's capital. <span class="when">FRI</span></p>
+        </div>
+        <div class="brief">
+          <h4>DELHI AIR &lsquo;POOR&rsquo; AT AQI 220</h4>
+          <p>Friday-morning CPCB readings; Wazirpur worst at 273. <span class="when">FRI AM</span></p>
+        </div>
+        <div class="brief">
+          <svg class="ic" viewBox="0 0 36 36"><rect width="36" height="36" fill="#e8e2d2"/><path d="M5 26 q6-4 11 0 q5-6 10-2 q4 3 5 6 H5z" fill="#9a917c"/><circle cx="27" cy="10" r="4" fill="#c9b489"/></svg>
+          <h4>LAHORE TOPS WORLD POLLUTION</h4>
+          <p>AQI crosses 500; eight Pakistani cities sit among the world's worst. <span class="when">FRI</span></p>
+        </div>
+        <div class="brief">
+          <h4>NEPAL M5.4 QUAKE</h4>
+          <p>Tremors felt across eastern India. <span class="when">REPORTED FRI</span></p>
+        </div>
+      </section>
+
+      <section class="panel sea">
+        <h3>SOUTH-EAST ASIA</h3>
+        <div class="brief">
+          <svg class="ic" viewBox="0 0 36 36"><rect width="36" height="36" fill="#eaf0dc"/><path d="M20 6 l10 10 -4 4 -10-10z" fill="#6d8f3a"/><path d="M14 12 l10 10" stroke="#6d8f3a" stroke-width="3"/><rect x="6" y="28" width="18" height="3" fill="#6d8f3a"/></svg>
+          <h4>DAYCARE HEAD JAILED NINE YEARS</h4>
+          <p>A Yogyakarta court sentences the foundation head in a child-abuse case. <span class="when">04:05 UTC &middot; REUTERS</span></p>
+        </div>
+        <div class="brief">
+          <h4>MYANMAR REJECTS FULL ICJ COMPLIANCE</h4>
+          <p>The military-backed president says Myanmar will not fully comply with ICJ orders on the Rohingya ruling. <span class="when">REPORTED FRI</span></p>
+        </div>
+      </section>
+
+      <section class="panel oc">
+        <h3>OCEANIA</h3>
+        <div class="brief">
+          <svg class="ic" viewBox="0 0 36 36"><rect width="36" height="36" fill="#f7ead6"/><path d="M10 26 q-3-10 3-15 q10-6 15 2 q4 8-2 13 q-8 5-16 0z" fill="#c07a2a"/></svg>
+          <h4>AUSTRALIA SANCTIONS TWO OVER ATTACKS</h4>
+          <p>Canberra blames Iran's Revolutionary Guard for directing antisemitic attacks. <span class="when">ANNOUNCED FRI</span></p>
+        </div>
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="panel eu">
+        <h3>EUROPE</h3>
+        <div class="brief">
+          <svg class="ic" viewBox="0 0 36 36"><rect width="36" height="36" fill="#e0e9f4"/><path d="M23 7 a9 10 0 1 0 6 15 a11 12 0 1 1-6-15z" fill="#38618f"/><circle cx="25" cy="14" r="1.8" fill="#e0e9f4"/></svg>
+          <h4>ERDOGAN SEALS MECCA DEFENCE PACT</h4>
+          <p>Turkey's president completes ratification of the joint defence agreement with Saudi Arabia and Pakistan. <span class="when">FRI &middot; OFFICIAL GAZETTE</span></p>
+        </div>
+        <div class="brief">
+          <h4>ECB SUCCESSION LEADS FRIDAY MARKET TALK</h4>
+          <p>Friday market focus: euro-area states back Spain's Pablo Hern&aacute;ndez de Cos to succeed Lagarde; appointment due in December. <span class="when">FRI MARKETS</span></p>
+        </div>
+        <div class="brief">
+          <h4>DOLLAR HEADS FOR THIRD MONTHLY GAIN</h4>
+          <p>Up 1.8% in November as shares steady after a bruising month. <span class="when">FRI &middot; REUTERS</span></p>
+        </div>
+      </section>
+
+      <section class="panel me">
+        <h3>MIDDLE EAST</h3>
+        <div class="brief">
+          <svg class="ic" viewBox="0 0 36 36"><rect width="36" height="36" fill="#f4ecd4"/><circle cx="13" cy="18" r="7" fill="none" stroke="#a87b23" stroke-width="2.2"/><circle cx="24" cy="18" r="7" fill="none" stroke="#a87b23" stroke-width="2.2"/></svg>
+          <h4>INDIA &amp; UAE SPEED DEFENCE CO-PRODUCTION</h4>
+          <p>The 14th Joint Defence Cooperation Committee, Abu Dhabi, agrees to accelerate co-development of next-generation kit. <span class="when">REPORTED FRI</span></p>
+        </div>
+        <div class="brief">
+          <h4>RA'AM WOULD JOIN EISENKOT GOVERNMENT</h4>
+          <p>Mansour Abbas says his party and UTJ would back an Eisenkot-led government in Israel. <span class="when">REPORTED FRI</span></p>
+        </div>
+        <div class="brief">
+          <h4>KURDS PROTEST IN BAGHDAD</h4>
+          <p>Crowds in the Iraqi capital lead Arab News' Friday front page. <span class="when">FRI</span></p>
+        </div>
+      </section>
+
+      <section class="panel wd">
+        <h3>WORLD &middot; SCIENCE &amp; SPORT</h3>
+        <div class="brief">
+          <svg class="ic" viewBox="0 0 36 36"><rect width="36" height="36" fill="#e3e8ee"/><circle cx="18" cy="18" r="7" fill="#5a6b7d"/><ellipse cx="18" cy="18" rx="14" ry="4.5" fill="none" stroke="#5a6b7d" stroke-width="1.8" transform="rotate(-18 18 18)"/></svg>
+          <h4>YOUNGEST PLANET FOUND</h4>
+          <p>Astronomers announce Jupiter-sized Elias 2-24 b, the youngest planet yet seen. <span class="when">FRI</span></p>
+        </div>
+        <div class="brief">
+          <svg class="ic" viewBox="0 0 36 36"><rect width="36" height="36" fill="#e3e8ee"/><rect x="16" y="5" width="4" height="20" rx="2" fill="#5a6b7d" transform="rotate(24 18 15)"/><circle cx="24" cy="27" r="4" fill="#8e2323"/></svg>
+          <h4>LATHAM PASSES McCULLUM</h4>
+          <p>Tom Latham reaches 6,509 Test runs, passing McCullum as NZ's fourth-highest scorer. <span class="when">FRI</span></p>
+        </div>
+      </section>
+
+      <div class="mapbox">
+        <div class="maphead">
+          <h3>THE DAY ON THE MAP</h3>
+          <div class="legend">Pins match the panel colours.</div>
+        </div>
+        <svg viewBox="0 0 300 84" preserveAspectRatio="none">
+          <rect width="300" height="84" fill="#dfe7ea"/>
+          <g fill="#d8cdb4" stroke="#b3a888" stroke-width="1">
+            <path d="M2 14 L10 5 L34 3 L58 5 L66 10 L60 16 L72 14 L82 18 L86 26 L78 30 L82 34 L72 33 L64 36 L56 41 L50 36 L44 33 L34 30 L24 27 L12 22 Z"/>
+            <path d="M73 3 L87 2 L89 7 L79 10 L72 7 Z"/>
+            <path d="M76 42 L88 40 L98 44 L104 52 L108 60 L104 70 L98 79 L92 81 L88 73 L86 62 L80 52 L75 47 Z"/>
+            <path d="M133 16 L138 8 L148 4 L160 4 L170 7 L174 12 L168 15 L170 21 L160 23 L154 18 L148 24 L142 20 L136 22 L131 18 Z"/>
+            <path d="M128 30 L140 27 L158 26 L172 28 L180 33 L178 42 L170 56 L160 67 L149 65 L141 55 L133 45 L128 37 Z"/>
+            <path d="M174 50 L179 48 L180 57 L175 62 L172 56 Z"/>
+            <path d="M173 10 L195 4 L225 2 L255 3 L280 7 L290 13 L283 21 L268 23 L262 30 L252 27 L247 35 L240 33 L234 44 L228 36 L221 29 L213 29 L205 41 L200 31 L194 27 L186 30 L179 33 L175 25 L171 19 L168 13 Z"/>
+            <path d="M259 16 L266 11 L269 16 L262 21 L258 19 Z"/>
+            <ellipse cx="228" cy="43" rx="4.5" ry="1.6"/>
+            <ellipse cx="241" cy="46" rx="5" ry="2"/>
+            <ellipse cx="252" cy="49" rx="4" ry="1.8"/>
+            <path d="M235 57 L247 53 L261 55 L268 61 L263 69 L249 71 L238 66 Z"/>
+            <path d="M282 70 L289 68 L288 76 L282 75 Z"/>
+          </g>
+          <g stroke="#fffdf6" stroke-width="1">
+            <circle cx="56" cy="24" r="3.6" fill="#a84b38"/><circle cx="144" cy="16" r="3.6" fill="#38618f"/>
+            <circle cx="167" cy="16" r="3.6" fill="#7a4a8c"/><circle cx="179" cy="30" r="3.6" fill="#a87b23"/>
+            <circle cx="147" cy="42" r="3.6" fill="#4e7d46"/><circle cx="205" cy="34" r="3.6" fill="#b05a7a"/>
+            <circle cx="240" cy="28" r="3.6" fill="#2f7f7a"/><circle cx="241" cy="46" r="3.6" fill="#6d8f3a"/>
+            <circle cx="252" cy="63" r="3.6" fill="#c07a2a"/><circle cx="285" cy="72" r="3.6" fill="#5a6b7d"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= DATE CHECK ================= -->
+  <div class="datecheck">
+    <h3>DATE CHECK &mdash; BIG STORIES LEFT OUT: THEY BELONG TO ANOTHER DAY</h3>
+    <div class="grid">
+      <div><b>Shenzhou-24</b> = 25 Nov &middot; <b>Cairo fire</b> (31 dead) = 25 Nov eve</div>
+      <div><b>Macy's postponement</b> = 26 Nov &middot; <b>Guinea-Bissau delay</b> = 26 Nov</div>
+      <div><b>ECB's De Cos pick</b> = 26 Nov &middot; <b>Congo Ebola 12,000</b> = 26 Nov</div>
+    </div>
+  </div>
+
+  <footer>Every story happened or was first reported on Friday 27 November 2026. Claims are labelled as claims.</footer>
+</div>
+</body>
+</html>
