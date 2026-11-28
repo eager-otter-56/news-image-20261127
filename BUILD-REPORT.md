@@ -41,3 +41,18 @@
   Tokyo inflation, China stocks) were placed in the numbered text list as
   stories 42, 43, 44 and 45 instead of as illustrated cards, to keep the
   page balanced.
+
+## Revision — coloured list numbers (user feedback, 2026-11-28)
+
+- In the "ALSO ON FRIDAY — 30 MORE STORIES" list (stories 16–45), each
+  story's number and region label now render bold in that story's region
+  colour, reusing the exact palette of the coloured region strip
+  (Ukraine & Russia #44586e, Europe #177e70, Middle East #b3231a,
+  Africa #3e7d3a, South Asia #d2691e, East Asia #b85c14, S-E Asia #e08a3c,
+  Oceania #6a4a9e, North America #c8912a, World #555555). Nothing else
+  changed — same stories, words and layout.
+- Re-rendered `entry.png`: **1024×1024**, **347,503 bytes** (≤ 1 MiB).
+- New SHA-256: `a492476faa9eeba0828d0c17f3e8438dc86c6008db704c82f28710b62ef98237`
+- `main.ts` double-run from `/tmp` re-verified byte-identical; 300×300
+  downscale inspected — the list now reads as coloured numbers/labels and
+  masthead, heroes, map and Date Check are all still inside the frame.
