@@ -4,46 +4,45 @@
 
 # The World in One Page — 27 November 2026
 
-A high-contrast broadsheet front page that sums up one day — **Friday 27
-November 2026** — in a single 1024×1024 image.
+One image that sums up **Friday 27 November 2026**: an illustrated colour
+broadsheet covering **45 stories across 10 regions** — Ukraine & Russia,
+Europe, Middle East, Africa, South Asia, East Asia, South-East Asia, Oceania,
+North America and the World.
 
-**38 stories across 10 regions**: Ukraine & Russia, Europe, Middle East,
-South Asia, Africa, South-East Asia, East Asia, North America, Oceania, and
-World (science & sport). Three picture-first heroes lead the page:
+Every story is numbered (1–45) and the dark-navy world map carries red pins
+with the same numbers, so each item can be found on the map. The three big
+front-page stories are full drawn scenes:
 
 1. **China tests a floating bridge to Taiwan** — civilian vessels linked into
-   an ~800 m makeshift bridge in Dacheng Bay, Fujian (Reuters, CONFIRMED).
+   an ~800 m bridge in Dacheng Bay, Fujian (Reuters, CONFIRMED).
 2. **New Zealand coalition falls one seat short** — 65 of 130 seats in the
-   final count; Luxon needs the Opportunity Party's 7 (AP, CONFIRMED).
-3. **Gulf escalation: Iran denies, US strikes** — Tehran denies the Kuwait
-   drone attack; the US says it disabled the tanker M/V Pacific Archer
-   (strike Thu 26 Nov, announced Fri — labelled as such).
+   final count; the scene even draws all 130 seats, 65 filled (AP, CONFIRMED).
+3. **Iran denies, US strikes: the Gulf heats up** — Tehran's denial of the
+   Kuwait drone attack, the US disabling of the tanker *M/V Pacific Archer*
+   (announced Friday; the strike itself was Thu 26 Nov, and the poster says
+   so), labelled DENIED / CLAIMED.
 
-Every brief carries a headline, a line or two of body text, and a date/UTC
-tag. Claims are labelled (CONFIRMED / CLAIMED / DENIED). A black numbers
-band, a UTC timeline strip, a world map with pins, and a DATE-CHECK box
-(which lists the big stories deliberately left out because they belong to
-another day) complete the page. The design is stark black on white —
-reversed black masthead, black region bars, black numbers strip — so the
-page still hits the eye at thumbnail size.
+Below the heroes sit 12 illustrated brief cards, a six-figure numbers row, a
+UTC timeline of the day, and an "Also on Friday" list with 30 more stories.
+A red-bordered **Date Check** box lists the big stories deliberately left
+out because they belong to other days (Shenzhou-24, the Cairo tanker fire,
+the Macy's postponement, and more).
 
 ## How it was built
 
-- `poster.html` is a hand-authored front page: system serif fonts only, no
-  external images or fonts, all illustrations hand-drawn inline SVG
-  (the linked-hull bridge, the 65-of-130 seat chart, the Gulf tanker, the
-  world map).
-- `poster.html` was rendered once with headless Chromium at exactly
-  1024×1024 to produce the bundled `entry.png`.
-- `main.ts` (Node, standard library only) copies the bundled `entry.png`
-  to `join(process.env.MAKEFUN_OUTPUT_DIR ?? '/output', 'entry.png')`,
-  byte for byte, so repeated runs are byte-identical.
+- `poster.html` is the whole newspaper: hand-written HTML/CSS with
+  hand-drawn inline SVG illustrations (hero scenes, card pictograms, world
+  map). No external images, no webfonts — system serif fonts only.
+- It was rendered once to `entry.png` (1024×1024) with headless Chromium.
+- `main.ts` (Node, standard library only) copies the bundled `entry.png` to
+  `join(process.env.MAKEFUN_OUTPUT_DIR ?? '/output', 'entry.png')`, so the
+  submitted program reproduces the exact same bytes on every run.
 
 ## Files
 
-- `entry.png` — the entry image (1024×1024, 336,964 bytes)
-- `poster.html` — the authored front page the image was rendered from
-- `main.ts` — the entrypoint that emits `entry.png`
-- `LICENSE` — MIT
-- `.makefun/owner.json` — entrant wallet
-- `BUILD-REPORT.md` — build and verification notes
+- `entry.png` — the entry image, 1024×1024.
+- `poster.html` — the poster source (all artwork and text).
+- `main.ts` — entry point; copies `entry.png` to the output directory.
+- `BUILD-REPORT.md` — sizes, hashes and verification results.
+- `LICENSE` — MIT.
+- `.makefun/owner.json` — entrant wallet pointer.
