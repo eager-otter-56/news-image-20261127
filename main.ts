@@ -1,16 +1,12 @@
-// The World in One Page — 27 November 2026 (make.fun news-image-20261127)
-// The entry image (entry.png, a high-contrast broadsheet front page summing up
-// Friday 27 November 2026) is rendered ahead of time from poster.html and
-// bundled next to this file. At run time we simply copy it to the output
-// directory the harness designates, byte for byte.
-import { copyFileSync } from "node:fs";
-import { join, dirname } from "node:path";
+// Entry point: copies the bundled poster image to the output directory.
+// The poster itself is poster.html, rendered once to entry.png at build time
+// (1024x1024, hand-drawn inline SVG illustrations, no external assets).
+import { copyFileSync, mkdirSync } from "node:fs";
+import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const here = dirname(fileURLToPath(import.meta.url));
+const here = fileURLToPath(new URL(".", import.meta.url));
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-const src = join(here, "entry.png");
-const dst = join(outDir, "entry.png");
-
-copyFileSync(src, dst);
-console.log(`entry.png copied to ${dst}`);
+mkdirSync(outDir, { recursive: true });
+copyFileSync(join(here, "entry.png"), join(outDir, "entry.png"));
+console.log(`wrote ${join(outDir, "entry.png")}`);
