@@ -1,18 +1,10 @@
-// main.ts — entrypoint for "The World in One Page — 27 November 2026".
-//
-// The poster is pre-rendered and shipped beside this file as entry.png.
-// At grade time the harness gives us an output directory (MAKEFUN_OUTPUT_DIR,
-// or /output by default); our whole job is to place the image there,
-// byte for byte, every run.
+import { copyFileSync, mkdirSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-import { copyFileSync, mkdirSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
-
+// The entry image is bundled in this repository; the program only copies it
+// to the output directory, so both graded runs produce identical bytes.
 const here = dirname(fileURLToPath(import.meta.url));
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-
-// The output directory normally exists, but create it if it does not,
-// so a bare environment cannot fail the copy.
+const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 mkdirSync(outDir, { recursive: true });
-copyFileSync(join(here, "entry.png"), join(outDir, "entry.png"));
+copyFileSync(join(here, 'entry.png'), join(outDir, 'entry.png'));
