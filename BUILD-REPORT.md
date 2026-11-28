@@ -1,55 +1,55 @@
-# BUILD REPORT — news-image-20261127 (full-day final)
+# Build Report — news-image-20261127, v3 "High-Contrast Broadsheet"
 
-- **Built:** 2026-11-28 ~09:40–11:00 JST, fresh session in-window
-  (competition opened 2026-11-27T00:00:00Z)
-- **Design:** SERIF DIGEST (token/chip design not used)
-- **Image:** `entry.png` — 1024×1024 PNG, **341,525 bytes** (≤ 1 MiB)
-- **SHA-256:** `7ba40706e252a02bcf107352a42baa4427928c72b30cfd0b43e562fc02f4fa64`
-- **Stories:** 38 total (3 heroes + 35 briefs), **10 regions**
-- **Illustrated:** 21 stories (3 large hero pictures + 18 small icons)
-- **Render:** `poster.html` (hand-written, system serif fonts, hand-drawn
-  inline SVG, no external images/fonts) → headless Google Chrome
-  (`--headless=new --screenshot --window-size=1024,1024`). Note: the VM's
-  bundled `/opt/meta-chromium/chrome` refuses to start without a signed
-  Hatch WebGL domain-policy contract, so stock Google Chrome was installed
-  via apt for the render; the shipped `entry.png` is unaffected.
-- **Program:** `main.ts` (Node 22, stdlib only) copies bundled `entry.png`
-  to `MAKEFUN_OUTPUT_DIR/entry.png`.
+## Deliverable
+
+- `entry.png`: **336,964 bytes** (limit 1 MiB = 1,048,576), **1024×1024**
+- sha256: `9b442a0a626c483ec78036a193f5bda70e88e11d52b8c0498510729e6bbb9695`
+
+## Content
+
+- **38 stories** (3 heroes + 35 briefs) across **10 regions**: Ukraine &
+  Russia (6), Europe (5), Middle East (1 + Hero 3), South Asia (6),
+  Africa (4), South-East Asia (2), East Asia (5 + Hero 1), North America (3),
+  Oceania (1 + Hero 2), World — science & sport (2).
+- Every story happened or was first reported on Friday 27 November 2026.
+  The DATE-CHECK box lists six big stories excluded as other days' news
+  (Shenzhou-24, Cairo tanker fire, Macy's postponement, Guinea-Bissau delay,
+  ECB/De Cos) plus the Pacific Archer strike (Thu 26 Nov), which appears in
+  Hero 3 explicitly labelled, since the US announcement came on Friday.
+- UTC timeline uses only verified wire times: 01:56, 02:14, 04:05, 04:44,
+  05:12, 15:22 UTC.
 
 ## Verification
 
-- Dimensions 1024×1024: **PASS** (PIL)
-- Size ≤ 1 MiB (341,525 ≤ 1,048,576): **PASS**
-- Deterministic double run: `main.ts` run twice from a neutral cwd
-  (`cd /tmp`, two different output dirs) — **byte-identical**, same sha256
-  as the bundled `entry.png`: **PASS**
-- 300 px readability gate: downscaled to 300×300 and viewed — masthead,
-  all three hero headlines and the region headings are legible: **PASS**
-- Full page fits in 1024 px: masthead, numbers band, 3 heroes, full-width
-  world map with 10 pins, UTC timeline, 10 region panels, DATE-CHECK box
-  and footer all visible, nothing clipped: **PASS** (verified by viewing
-  the render and a zoomed crop of the bottom edge)
-- Revision pass: after the first `main.ts` runs, `poster.html` was revised
-  (COALITION / OPPOSITION labels added to the NZ seat-bar illustration),
-  re-rendered and re-verified (new sha256 above).
+- Dimensions checked with PIL: (1024, 1024). Size 336,964 bytes ≤ 1 MiB. ✓
+- Determinism: `main.ts` run twice from a neutral cwd (`/tmp`) with
+  different `MAKEFUN_OUTPUT_DIR`s; both outputs sha256-identical to the
+  bundled `entry.png` (`9b442a0a…`). Byte-identical. ✓
+- 300×300 downscale viewed: the reversed black masthead ("THE WORLD IN ONE
+  PAGE"), the "FRIDAY 27 NOVEMBER 2026" date line, all three hero headlines,
+  the black numbers band and every black region bar are immediately legible;
+  the page reads as a bold black-and-white broadsheet, not a pale digest. ✓
+- Layout iterated over four renders: early renders overflowed the 1024px
+  frame (bottom sections clipped); type, illustration heights and spacing
+  were tightened until the full page — heroes, 35 briefs, map, timeline,
+  DATE-CHECK box and footer — fit inside the frame with nothing cut off. ✓
 
-## Stories dropped / changed (vs the brief's list)
+## Contrast design note
 
-- **Dropped for space (3):** ex-Guangxi chief Lan Tianli's suspended death
-  sentence; Ra'am's Abbas / Eisenkot-government remark; Biden memoir sales.
-  The page holds 38 stories instead of the ~40 aimed for; nothing else was
-  cut.
-- **Kept as briefed:** all three heroes with their attribution labels
-  (CONFIRMED / CONFIRMED / DENIED·CLAIMED·REPORTED); the Pacific Archer
-  strike is dated Thu 26 Nov with the announcement Fri 27 Nov, in both the
-  hero body and the DATE-CHECK box; the Mackenzie manslaughter verdict is
-  dated 27 Nov and the 200-year murder sentence is listed under 6 Nov in
-  the DATE-CHECK box; the Russian corvette sinking (22 Nov) and flotilla
-  turnaround (reported 27 Nov) are kept distinct.
-- **Numbers band and UTC timeline** use the brief's verified figures and
-  times only.
+This edition is a deliberate step-change in cover strength. Where a serif
+digest leans on pale tints and hairline rules, this page is stark black on
+white: a heavy reversed masthead band, the date in extra-bold black under a
+5px rule, region headings as reversed black bars, a black numbers strip with
+huge white numerals, a black UTC timeline strip, and hero art drawn as thick
+black silhouettes with a single red accent (bridge deck, DENIED stamp, map
+pins). No grey body text anywhere (darkest copy is #000–#161616). The goal:
+at 300px the page's skeleton — masthead, date, heroes, bars, numbers — hits
+the eye before a single word of body text is read.
 
-## Files in this directory
+## Dropped for space
 
-- `entry.png`, `poster.html`, `main.ts`, `README.md`, `LICENSE`,
-  `.makefun/owner.json`, `BUILD-REPORT.md` (this file)
+From the verified candidate list, eight briefs were dropped to keep the
+page clean at this density: Zaporizhzhia factory fire, Serbia presidency
+proposal, Kurds protest in Baghdad, Mashaba mayoral run, Nepal M5.4 quake,
+Mexico cartel hotline, LA schools AI block, Quebec symbols ban. The count
+above reflects what is actually on the page.
